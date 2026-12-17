@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="25.0.3" agent="OpenAI">
+  <diagram id="single-minecraft-multiaz" name="Proposed Architecture">
+    <mxGraphModel dx="1900" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Minecraft DevSecOps — Proposed Two-AZ Architecture" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1780" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="One standard Minecraft Java server • AWS symbols and subnet layout follow the existing draw.io diagram" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="32" y="62" width="1780" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="player" value="Players&lt;br&gt;TCP 25565" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;gradientDirection=north;fillColor=#232F3E;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="435" y="82" width="66" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" value="AWS Cloud — eu-central-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="165" width="1150" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="VPC 10.0.0.0/16 — Terraform managed" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#7CB342;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#2E7D32;dashed=0;" vertex="1" parent="cloud">
+          <mxGeometry x="20" y="45" width="890" height="865" as="geometry" />
+        </mxCell>
+        <mxCell id="az_a" value="Availability Zone A" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#00A4CF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#0077A8;dashed=1;" vertex="1" parent="vpc">
+          <mxGeometry x="15" y="100" width="410" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="az_b" value="Availability Zone B" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#00A4CF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#0077A8;dashed=1;" vertex="1" parent="vpc">
+          <mxGeometry x="450" y="100" width="410" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="public_a" value="Public Subnet A — 10.0.1.0/24" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_public_subnet;strokeColor=#7CB342;fillColor=#F1F8E9;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#33691E;dashed=0;" vertex="1" parent="az_a">
+          <mxGeometry x="10" y="50" width="385" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="private_a" value="Private Subnet A — 10.0.11.0/24" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_private_subnet;strokeColor=#00ACC1;fillColor=#E0F7FA;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#006064;dashed=0;" vertex="1" parent="az_a">
+          <mxGeometry x="10" y="265" width="385" height="385" as="geometry" />
+        </mxCell>
+        <mxCell id="public_b" value="Public Subnet B — 10.0.2.0/24" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_public_subnet;strokeColor=#7CB342;fillColor=#F1F8E9;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#33691E;dashed=0;" vertex="1" parent="az_b">
+          <mxGeometry x="10" y="50" width="385" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="private_b" value="Private Subnet B — 10.0.12.0/24" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_private_subnet;strokeColor=#00ACC1;fillColor=#E0F7FA;verticalAlign=top;align=left;spacingLeft=30;spacingTop=6;fontColor=#006064;dashed=0;" vertex="1" parent="az_b">
+          <mxGeometry x="10" y="265" width="385" height="385" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" value="Internet Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#B39DDB;gradientDirection=north;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" vertex="1" parent="vpc">
+          <mxGeometry x="770" y="8" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="nlb" value="Network Load Balancer&lt;br&gt;TCP 25565 • public subnets A+B" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#A78BFA;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" vertex="1" parent="vpc">
+          <mxGeometry x="385" y="8" width="74" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" value="NAT Gateway&lt;br&gt;private egress" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#A78BFA;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" vertex="1" parent="public_a">
+          <mxGeometry x="285" y="72" width="62" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="minecraft_a" value="Minecraft Java server&lt;br&gt;Example active task&lt;br&gt;one task total" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.fargate;" vertex="1" parent="private_a">
+          <mxGeometry x="135" y="65" width="88" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="minecraft_b" value="Same ECS service&lt;br&gt;Alternate placement&lt;br&gt;only after reschedule" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F7C26A;gradientDirection=north;fillColor=#E39A44;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.fargate;" vertex="1" parent="private_b">
+          <mxGeometry x="135" y="65" width="88" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="efs_mount_a" value="EFS mount target — AZ A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#277D5A;verticalAlign=middle;align=center;fontColor=#14532D;fontSize=11;" vertex="1" parent="private_a">
+          <mxGeometry x="75" y="285" width="235" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="efs_mount_b" value="EFS mount target — AZ B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#277D5A;verticalAlign=middle;align=center;fontColor=#14532D;fontSize=11;" vertex="1" parent="private_b">
+          <mxGeometry x="75" y="285" width="235" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="efs" value="Amazon EFS&lt;br&gt;Persistent Minecraft world&lt;br&gt;mount targets in both AZs" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#67D5B5;gradientDirection=north;fillColor=#277D5A;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.efs;" vertex="1" parent="vpc">
+          <mxGeometry x="390" y="770" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="service_count" value="One ECS service uses both private subnets • desired count = 1 • only one Minecraft task is active at a time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;verticalAlign=middle;align=center;fontColor=#5D4037;fontSize=11;" vertex="1" parent="pipeline">
+          <mxGeometry x="50" y="850" width="570" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="security_note" value="Private task has no public IP&lt;br&gt;Security groups: NLB → task :25565&lt;br&gt;Task → EFS :2049" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FB923C;verticalAlign=middle;align=center;fontColor=#7C2D12;fontSize=11;" vertex="1" parent="cloud">
+          <mxGeometry x="920" y="30" width="210" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="ecr" value="Amazon ECR&lt;br&gt;commit-tagged image" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;" vertex="1" parent="cloud">
+          <mxGeometry x="985" y="185" width="72" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch" value="Amazon CloudWatch&lt;br&gt;container logs" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F34482;gradientDirection=north;fillColor=#BC1356;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="cloud">
+          <mxGeometry x="985" y="365" width="72" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" value="AWS KMS&lt;br&gt;EFS encryption key" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F54749;gradientDirection=north;fillColor=#C7131F;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;" vertex="1" parent="cloud">
+          <mxGeometry x="985" y="545" width="72" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="pipeline" value="GitHub — source and CI/CD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontColor=#334155;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="165" width="670" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="GitHub repository&lt;br&gt;Feature branch → Pull Request → main" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#5C6BC0;fontColor=#283593;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="230" width="570" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="checks" value="Pull-request checks&lt;br&gt;Gitleaks • Terraform fmt/validate • Checkov&lt;br&gt;Docker build • Trivy image scan • smoke test" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F9A825;fontColor=#5D4037;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="335" width="570" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="merge" value="Review and merge to main&lt;br&gt;All required checks pass before merge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#43A047;fontColor=#1B5E20;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="480" width="570" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="oidc" value="GitHub Actions → restricted AWS IAM role&lt;br&gt;OIDC short-lived credentials • no stored AWS keys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#D81B60;fontColor=#880E4F;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="585" width="570" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="build" value="Build project Dockerfile&lt;br&gt;scan • tag with commit SHA • push to ECR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FB8C00;fontColor=#E65100;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="695" width="570" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy" value="Update ECS service&lt;br&gt;rolling deployment • health check • rollback on failure" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1E88E5;fontColor=#0D47A1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="805" width="570" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_gate" value="Terraform plan on pull request&lt;br&gt;Apply infrastructure after reviewed approval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#8E24AA;fontColor=#4A148C;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="920" width="570" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="player_to_igw" value="Minecraft traffic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="player" target="igw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="145" />
+              <mxPoint x="840" y="145" />
+              <mxPoint x="840" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="igw_to_nlb" value="Internet-facing listener" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="igw" target="nlb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="255" />
+              <mxPoint x="500" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nlb_to_active" value="route to active task" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="nlb" target="minecraft_a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="330" />
+              <mxPoint x="280" y="330" />
+              <mxPoint x="280" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nlb_to_alt" value="same target after reschedule" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="nlb" target="minecraft_b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="330" />
+              <mxPoint x="710" y="330" />
+              <mxPoint x="710" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="active_to_mount" value="active world read/write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#277D5A;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="minecraft_a" target="efs_mount_a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="760" />
+              <mxPoint x="280" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alt_to_mount" value="replacement attaches after reschedule" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#277D5A;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="minecraft_b" target="efs_mount_b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="760" />
+              <mxPoint x="710" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mount_a_to_efs" value="shared world data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#277D5A;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="efs_mount_a" target="efs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="275" y="945" />
+              <mxPoint x="450" y="945" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mount_b_to_efs" value="shared world data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#277D5A;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="efs_mount_b" target="efs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="945" />
+              <mxPoint x="500" y="945" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="efs_encryption" value="encrypt at rest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C7131F;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="kms" target="efs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="740" />
+              <mxPoint x="540" y="740" />
+              <mxPoint x="485" y="970" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="task_logs" value="container logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#BC1356;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="minecraft_a" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="690" />
+              <mxPoint x="930" y="690" />
+              <mxPoint x="985" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="task_nat" value="outbound only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#5A30B5;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="minecraft_a" target="nat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="690" />
+              <mxPoint x="380" y="690" />
+              <mxPoint x="380" y="500" />
+              <mxPoint x="350" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repo_checks" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="repo" target="checks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="checks_merge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="checks" target="merge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="merge_oidc" value="after merge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="merge" target="oidc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oidc_build" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="oidc" target="build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="build_deploy" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;dashed=0;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="build" target="deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="checks_tf" value="Terraform plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8E24AA;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="checks" target="infra_gate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="390" />
+              <mxPoint x="1210" y="960" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="approval_tf" value="reviewed apply" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8E24AA;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="merge" target="infra_gate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="520" />
+              <mxPoint x="1830" y="960" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="build_ecr" value="push image" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D05C17;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="build" target="ecr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="735" />
+              <mxPoint x="1178" y="735" />
+              <mxPoint x="1178" y="380" />
+              <mxPoint x="1065" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
