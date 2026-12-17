@@ -70,8 +70,8 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
   }
 
   statement {
-    sid       = "UpdateMinecraftService"
-    actions   = ["ecs:DescribeServices", "ecs:UpdateService"]
+    sid     = "UpdateMinecraftService"
+    actions = ["ecs:DescribeServices", "ecs:UpdateService"]
     resources = [
       "arn:aws:ecs:${var.aws_region}:${data.aws_caller_identity.current.account_id}:service/${aws_ecs_cluster.main.name}/${aws_ecs_service.minecraft.name}"
     ]
