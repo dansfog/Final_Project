@@ -1,7 +1,26 @@
+# Same access as the AWS default key policy, written out so it is reviewable:
+# the account's IAM policies decide who may use the key.
+data "aws_iam_policy_document" "efs_kms" {
+  #checkov:skip=CKV_AWS_109:Key policies apply only to this key; this is the AWS default key policy.
+  #checkov:skip=CKV_AWS_111:Key policies apply only to this key; this is the AWS default key policy.
+  #checkov:skip=CKV_AWS_356:In a key policy "*" means this key, not every resource.
+  statement {
+    sid       = "AllowAccountIamPolicies"
+    actions   = ["kms:*"]
+    resources = ["*"]
+
+    principals {
+      type        = "AWS"
+      identifiers = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"]
+    }
+  }
+}
+
 resource "aws_kms_key" "efs" {
   description             = "Encrypt Minecraft world data for ${var.project_name}"
   enable_key_rotation     = true
   deletion_window_in_days = 30
+  policy                  = data.aws_iam_policy_document.efs_kms.json
 }
 
 resource "aws_kms_alias" "efs" {

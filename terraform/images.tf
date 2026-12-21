@@ -1,4 +1,5 @@
 resource "aws_ecr_repository" "minecraft" {
+  #checkov:skip=CKV_AWS_136:Images are public software and AES256 encrypts them at rest; switching to KMS would replace the repository.
   name                 = "${var.project_name}/minecraft"
   image_tag_mutability = "IMMUTABLE"
 

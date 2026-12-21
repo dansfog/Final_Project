@@ -2,7 +2,6 @@ resource "aws_security_group" "minecraft_nlb" {
   name        = "${var.project_name}-minecraft-nlb"
   description = "Public Minecraft traffic to the network load balancer"
   vpc_id      = aws_vpc.main.id
-  egress      = []
 
   tags = {
     Name = "${var.project_name}-minecraft-nlb"
@@ -22,7 +21,6 @@ resource "aws_security_group" "minecraft_task" {
   name        = "${var.project_name}-minecraft-task"
   description = "Minecraft task accepts traffic from the NLB and reaches EFS"
   vpc_id      = aws_vpc.main.id
-  egress      = []
 
   tags = {
     Name = "${var.project_name}-minecraft-task"
@@ -58,7 +56,6 @@ resource "aws_security_group" "efs" {
   name        = "${var.project_name}-efs"
   description = "NFS access from the Minecraft task only"
   vpc_id      = aws_vpc.main.id
-  egress      = []
 
   tags = {
     Name = "${var.project_name}-efs"
@@ -75,6 +72,8 @@ resource "aws_vpc_security_group_ingress_rule" "efs_nfs" {
 }
 
 resource "aws_lb" "minecraft" {
+  #checkov:skip=CKV_AWS_150:The stack is destroyed after each demo to save cost, so deletion protection would get in the way.
+  #checkov:skip=CKV_AWS_91:NLB access logs only cover TLS listeners; this listener is plain TCP for Minecraft.
   name               = "${var.project_name}-minecraft"
   internal           = false
   load_balancer_type = "network"

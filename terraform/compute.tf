@@ -45,12 +45,19 @@ resource "aws_iam_role_policy" "minecraft_task_efs" {
 }
 
 resource "aws_cloudwatch_log_group" "minecraft" {
+  #checkov:skip=CKV_AWS_158:Game server logs hold no sensitive data; CloudWatch encrypts them at rest by default.
+  #checkov:skip=CKV_AWS_338:30 days of logs is enough for a course project and keeps storage costs down.
   name              = "/ecs/${var.project_name}/minecraft"
   retention_in_days = var.log_retention_days
 }
 
 resource "aws_ecs_cluster" "main" {
   name = "${var.project_name}-cluster"
+
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 
 resource "aws_ecs_task_definition" "minecraft" {
@@ -61,6 +68,11 @@ resource "aws_ecs_task_definition" "minecraft" {
   memory                   = var.minecraft_memory
   execution_role_arn       = aws_iam_role.minecraft_execution.arn
   task_role_arn            = aws_iam_role.minecraft_task.arn
+
+  # Writable scratch space, because the container root filesystem is read-only.
+  volume {
+    name = "tmp"
+  }
 
   volume {
     name = "minecraft-world"
@@ -84,6 +96,10 @@ resource "aws_ecs_task_definition" "minecraft" {
       essential   = true
       stopTimeout = 120
 
+      # Run as the same non-root user that owns the EFS access point.
+      user                   = "1000:1000"
+      readonlyRootFilesystem = true
+
       portMappings = [
         {
           name          = "minecraft"
@@ -104,6 +120,11 @@ resource "aws_ecs_task_definition" "minecraft" {
         {
           sourceVolume  = "minecraft-world"
           containerPath = "/data"
+          readOnly      = false
+        },
+        {
+          sourceVolume  = "tmp"
+          containerPath = "/tmp"
           readOnly      = false
         }
       ]
@@ -126,7 +147,7 @@ resource "aws_ecs_service" "minecraft" {
   task_definition  = aws_ecs_task_definition.minecraft.arn
   desired_count    = 1
   launch_type      = "FARGATE"
-  platform_version = "1.4.0"
+  platform_version = "LATEST"
 
   # Keep one writer on the shared Minecraft world during task replacements.
   deployment_minimum_healthy_percent = 0
