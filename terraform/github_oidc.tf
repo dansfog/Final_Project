@@ -84,8 +84,8 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
   }
 
   statement {
-    sid       = "ReadMinecraftTaskDefinitions"
-    actions   = ["ecs:DescribeTaskDefinition"]
+    sid     = "ReadMinecraftTaskDefinitions"
+    actions = ["ecs:DescribeTaskDefinition"]
     # AWS does not support resource-level permissions for this action.
     resources = ["*"]
   }
