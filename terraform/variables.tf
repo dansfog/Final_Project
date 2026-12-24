@@ -22,24 +22,6 @@ variable "vpc_cidr" {
   default     = "10.0.0.0/16"
 }
 
-variable "minecraft_image" {
-  description = "Container image used by the Minecraft task; replace with the immutable ECR image tag for releases"
-  type        = string
-  default     = "itzg/minecraft-server:java25"
-}
-
-variable "minecraft_type" {
-  description = "Minecraft server distribution provided by the container image"
-  type        = string
-  default     = "PAPER"
-}
-
-variable "minecraft_version" {
-  description = "Minecraft server version passed to the container image"
-  type        = string
-  default     = "26.3"
-}
-
 variable "minecraft_port" {
   description = "TCP port exposed by the Minecraft Java server"
   type        = number

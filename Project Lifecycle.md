@@ -12,7 +12,7 @@ Create the VPC with public and private subnets in two Availability Zones, a mult
 
 ## 3. Build and publish the application image
 
-Build the Paper 26.3 / Java 25 image from the project Dockerfile, scan it, then publish an immutable commit-tagged image to ECR. The EFS `/data` mount keeps the Paper jar and world between task restarts.
+Build the Paper 26.3 / Java 25 image from the multi-stage project Dockerfile, scan it, then publish an immutable commit-tagged image to ECR. The EFS `/data` mount keeps the world and server files between task restarts.
 
 ## 4. Add the CI/CD workflow
 

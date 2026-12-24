@@ -91,8 +91,9 @@ resource "aws_ecs_task_definition" "minecraft" {
 
   container_definitions = jsonencode([
     {
-      name        = "minecraft"
-      image       = var.minecraft_image
+      name = "minecraft"
+      # Placeholder tag: GitHub Actions replaces it with sha-<commit> on every deploy.
+      image       = "${aws_ecr_repository.minecraft.repository_url}:not-deployed-yet"
       essential   = true
       stopTimeout = 120
 
@@ -110,10 +111,11 @@ resource "aws_ecs_task_definition" "minecraft" {
       ]
 
       environment = [
-        { name = "EULA", value = var.minecraft_eula_accepted ? "TRUE" : "FALSE" },
-        { name = "TYPE", value = var.minecraft_type },
-        { name = "VERSION", value = var.minecraft_version },
-        { name = "MEMORY", value = var.minecraft_heap }
+        # Java reads this variable by itself: heap size and Minecraft EULA acceptance.
+        {
+          name  = "JAVA_TOOL_OPTIONS"
+          value = "-Xmx${var.minecraft_heap} -Dcom.mojang.eula.agree=${var.minecraft_eula_accepted}"
+        }
       ]
 
       mountPoints = [
@@ -145,7 +147,7 @@ resource "aws_ecs_service" "minecraft" {
   name             = "${var.project_name}-minecraft"
   cluster          = aws_ecs_cluster.main.id
   task_definition  = aws_ecs_task_definition.minecraft.arn
-  desired_count    = 1
+  desired_count    = 0 # The first pipeline deploy pushes the image and starts the server.
   launch_type      = "FARGATE"
   platform_version = "LATEST"
 
@@ -171,9 +173,9 @@ resource "aws_ecs_service" "minecraft" {
     container_port   = var.minecraft_port
   }
 
-  # GitHub Actions registers immutable task-definition revisions during releases.
+  # GitHub Actions registers new task-definition revisions and sets the count to 1.
   lifecycle {
-    ignore_changes = [task_definition]
+    ignore_changes = [task_definition, desired_count]
   }
 
   depends_on = [

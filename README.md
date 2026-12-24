@@ -13,9 +13,9 @@ The editable diagram is [`aws_architecture.drawio`](aws_architecture.drawio) (op
 | Layer | Service | Notes |
 |---|---|---|
 | Entry | Internet Gateway → Network Load Balancer | TCP 25565, NLB in the public subnets of both zones |
-| Compute | ECS Fargate, one service, `desired_count = 1` | Private subnets, no public IP, Container Insights on |
-| Server | Paper 26.3 on Java 25 | Built from the [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server) image, pinned by digest |
-| Storage | Amazon EFS, encrypted with a KMS key | Mount target in each zone; the Paper jar and the world live under `/data` |
+| Compute | ECS Fargate, one service, one task | Private subnets, no public IP, Container Insights on |
+| Server | Paper 26.3 on Java 25 | Multi-stage [`Dockerfile`](Dockerfile): one stage downloads [Paper](https://papermc.io/) and verifies its checksum, the final image holds only Java and the server jar |
+| Storage | Amazon EFS, encrypted with a KMS key | Mount target in each zone; the world and server files live under `/data` |
 | Egress | NAT Gateway in public subnet A | Outbound only, for downloads and image pulls |
 | Images | Amazon ECR | Immutable tags (`sha-<commit>`), scan on push |
 | Logs | Amazon CloudWatch | Container logs, kept for 30 days |
@@ -59,7 +59,7 @@ terraform -chdir=terraform init
 terraform -chdir=terraform plan
 ```
 
-4. Apply when the plan looks right:
+4. Apply when the plan looks right. This creates the service with no running server; the first deploy from `main` starts it:
 
 ```bash
 terraform -chdir=terraform apply
@@ -74,7 +74,6 @@ Terraform state is stored locally, so run Terraform from one machine. Infrastruc
 | `aws_region` | `eu-central-1` | Region to deploy to |
 | `project_name` | `devops-mc` | Prefix for resource names |
 | `environment` | `dev` | `Environment` tag on every resource |
-| `minecraft_version` | `26.3` | Minecraft version |
 | `minecraft_cpu` / `minecraft_memory` | `1024` / `2048` | Fargate task size |
 | `minecraft_eula_accepted` | none (required) | Must be `true` for the server to start |
 | `github_repository` | none (required) | Repository allowed to deploy |
@@ -106,7 +105,7 @@ Defined in [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml). I
 2. It builds the release image, scans it with Trivy, and pushes **that same image** to ECR as `sha-<commit>`.
 3. It registers a new task definition revision with the new image, updates the ECS service and waits until the deployment is stable.
 
-CI never starts the Minecraft server or downloads the Paper jar. Dependabot opens weekly pull requests when an Action, the base image digest or the Terraform AWS provider has an update.
+CI builds the image but does not start the Minecraft server. Dependabot opens weekly pull requests when an Action, the base image digest or the Terraform AWS provider has an update.
 
 ## Security controls
 
@@ -114,7 +113,7 @@ CI never starts the Minecraft server or downloads the Paper jar. Dependabot open
 |---|---|
 | Network | Task in private subnets with no public IP; players reach only the NLB on TCP 25565 |
 | Security groups | NLB → task on 25565 and task → EFS on 2049, by security group reference; the default security group has no rules |
-| Container | Runs as UID 1000, read-only root filesystem, base image pinned by digest |
+| Container | Runs as UID 1000, read-only root filesystem, base images pinned by digest, Paper jar verified by checksum |
 | Storage | EFS encrypted with a KMS key that rotates yearly; TLS in transit; only the task role can mount, through one access point |
 | Identity | GitHub OIDC trusts only this repository's `main` branch; the deploy role can push to one ECR repository, update one ECS service and pass only the two task roles |
 | Images | Immutable ECR tags, scan on push, old images expire |
@@ -148,7 +147,7 @@ Destroying EFS deletes the saved world.
 
 ## Troubleshooting
 
-- **The task restarts in a loop on its first start.** The first start downloads Paper and generates the world, which can take longer than the 180-second health check grace period. Raise `health_check_grace_period_seconds` in `terraform/compute.tf`.
+- **The task restarts in a loop on its first start.** The first start downloads the Minecraft server files and generates the world, which can take longer than the 180-second health check grace period. Raise `health_check_grace_period_seconds` in `terraform/compute.tf`.
 - **The logs show `Read-only file system`.** Something in the image writes outside `/data` and `/tmp`. Set `readonlyRootFilesystem = false` in `terraform/compute.tf` and note it as an accepted risk.
 - **The deploy fails with `Not authorized to perform sts:AssumeRoleWithWebIdentity`.** Check that `AWS_DEPLOY_ROLE_ARN` is set and that the IDs in `terraform.tfvars` match the repository.
 
