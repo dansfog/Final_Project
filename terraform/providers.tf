@@ -15,7 +15,7 @@ provider "aws" {
   default_tags {
     tags = {
       Project     = "Minecraft-DevSecOps"
-      Environment = "Prod"
+      Environment = var.environment
       ManagedBy   = "Terraform"
     }
   }

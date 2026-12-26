@@ -1,42 +1,23 @@
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 450
----
-flowchart TD
-    classDef setup fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000
-    classDef infra fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
-    classDef app fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
-    classDef sec fill:#ffebee,stroke:#b71c1c,stroke-width:2px,color:#000
-    classDef ops fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
+# Project Lifecycle
 
-    subgraph Row1 ["שלב א': הקמת סביבה ותשתית רשת"]
-        direction LR
-        P1["1. הכנת סביבה ו-GitOps<br/>• התקנת כלים (Git, AWS CLI, Terraform, Docker)<br/>• אימות זהות והרשאות (IAM Least Privilege)<br/>• פתיחת Repo, הגדרת gitignore ויצירת Feature Branch"]:::setup
-        P2["2. הקמת תשתית רשת ובדיקתה (Network)<br/>• כתיבת קוד Terraform ל-VPC, Subnets ו-NAT<br/>• הרצת terraform plan & apply<br/>• בדיקת תקינות בקונסול AWS ומיזוג ב-PR ל-main"]:::infra
-        P1 --> P2
-    end
+The proposed target is a single Minecraft Java server. The editable AWS architecture is in [`aws_architecture.drawio`](aws_architecture.drawio), with the design choices in [`Architecture Proposal.md`](Architecture%20Proposal.md).
 
-    subgraph Row2 ["שלב ב': אחסון, מחשוב והקשחת אפליקציה"]
-        direction LR
-        P3["3. אחסון מוצפן ותשתית מחשוב<br/>• הקמת דיסק מוצפן (EFS + KMS)<br/>• הגדרת חומות אש (Security Groups - Zero Trust)<br/>• הקמת Load Balancer (NLB) וקלאסטר מחשוב (ECS)"]:::infra
-        P4["4. הקשחת אפליקציה וסודות<br/>• כתיבת Dockerfile מאובטח (Non-Root, Read-Only)<br/>• בניית Image והעלאה לרג'יסטרי פרטי (ECR)<br/>• שמירת סיסמאות בכספת (Secrets Manager)"]:::app
-        P3 --> P4
-    end
+## 1. Select the design
 
-    subgraph Row3 ["שלב ג': הרצה, אימות ואוטומציית אבטחה"]
-        direction LR
-        P5["5. חיבור, הרצה ובדיקת שפיות (Sanity Check)<br/>• חיבור הקונטיינר לאחסון, לרשת ולסודות<br/>• העלאת השירות לאוויר ובדיקת התחברות אמיתית<br/>• וידוא שמירת נתונים (Persistence) לאחר אתחול"]:::app
-        P6["6. אוטומציה ושערי אבטחה (CI/CD)<br/>• חיבור GitHub Actions ל-AWS ללא מפתחות (OIDC)<br/>• הטמעת סורקים: Gitleaks, Checkov, Trivy<br/>• בדיקת חסימה יזומה של קוד פגיע ופריסה אוטומטית"]:::sec
-        P5 --> P6
-    end
+Use the Paper server on ECS/Fargate, encrypted EFS for persistent files, and GitHub OIDC for deployments. The architecture and security boundaries are in [`Architecture Proposal.md`](Architecture%20Proposal.md).
 
-    subgraph Row4 ["שלב ד': ניטור, גיבויים ותיעוד"]
-        direction LR
-        P7["7. ניטור, גיבויים וסגירה (Ops & FinOps)<br/>• הגדרת לוגים והתראות בזמן אמת (CloudWatch)<br/>• הגדרת מדיניות גיבוי אוטומטית (AWS Backup)<br/>• תיעוד מלא (README + דיאגרמה) וכיבוי משאבים לחיסכון"]:::ops
-    end
+## 2. Build the infrastructure with Terraform
 
-    Row1 --> Row2 --> Row3 --> Row4
+Create the VPC with public and private subnets in two Availability Zones, a multi-AZ Network Load Balancer, one ECS/Fargate service using private subnets in both zones, EFS storage with KMS encryption, logging, and scoped IAM roles. The service runs one Minecraft task at a time. Review plans before applying changes.
 
-```
+## 3. Build and publish the application image
+
+Build the Paper 26.3 / Java 25 image from the multi-stage project Dockerfile, scan it, then publish an immutable commit-tagged image to ECR. The EFS `/data` mount keeps the world and server files between task restarts.
+
+## 4. Add the CI/CD workflow
+
+Use feature branches and pull requests. Run Gitleaks, Terraform formatting and validation, Checkov, Docker build, and Trivy image scanning before merge. After a push to `main`, use GitHub OIDC to publish the image, update ECS, and wait for the service deployment to stabilize.
+
+## 5. Verify and present
+
+Connect from the operator's Minecraft Java client(s), inspect CloudWatch logs, and document the pipeline, security controls, architecture decisions, and cleanup process for the course presentation. Gameplay testing is done by the operator, not by CI.

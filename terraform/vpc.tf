@@ -1,16 +1,27 @@
 # שליפת אזורי הזמינות הפעילים באזור (למשל eu-central-1a, eu-central-1b)
 data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394:Only the first two zones are used, so a new zone in the region changes nothing.
   state = "available"
 }
 
 # 1. יצירת ה-VPC הראשי
 resource "aws_vpc" "main" {
+  #checkov:skip=CKV2_AWS_11:VPC flow logs are left out to limit cost; security groups already restrict traffic.
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
   enable_dns_support   = true
 
   tags = {
     Name = "${var.project_name}-vpc"
+  }
+}
+
+# The default security group is unused; manage it with no rules so nothing can use it by accident.
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = "${var.project_name}-default-deny"
   }
 }
 
