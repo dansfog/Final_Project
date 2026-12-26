@@ -66,6 +66,9 @@ jobs:
           push: false
           tags: minecraft-server:ci
 
+      - name: Start the server and check that it answers
+        run: scripts/smoke_test.sh minecraft-server:ci
+
       - name: Scan container image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -159,3 +162,16 @@ jobs:
           aws ecs wait services-stable \
             --cluster "$ECS_CLUSTER" \
             --services "$ECS_SERVICE"
+
+          # After a rollback the service is stable too, but on the old version.
+          # Fail the job unless the version we just deployed is the one running.
+          running=$(aws ecs describe-services \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE" \
+            --query 'services[0].[taskDefinition, runningCount]' \
+            --output text)
+          echo "Running now: $running"
+          if [ "$running" != "$(printf '%s\t1' "$task_definition_arn")" ]; then
+            echo "::error::The new version is not running. ECS rolled it back."
+            exit 1
+          fi

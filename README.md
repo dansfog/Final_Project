@@ -74,7 +74,7 @@ Terraform state is stored locally, so run Terraform from one machine. Infrastruc
 | `aws_region` | `eu-central-1` | Region to deploy to |
 | `project_name` | `devops-mc` | Prefix for resource names |
 | `environment` | `dev` | `Environment` tag on every resource |
-| `minecraft_cpu` / `minecraft_memory` | `1024` / `2048` | Fargate task size |
+| `minecraft_cpu` / `minecraft_memory` | `1024` / `4096` | Fargate task size |
 | `minecraft_eula_accepted` | none (required) | Must be `true` for the server to start |
 | `github_repository` | none (required) | Repository allowed to deploy |
 
@@ -84,6 +84,12 @@ Get the server address:
 
 ```bash
 terraform -chdir=terraform output -raw minecraft_address
+```
+
+Check from the terminal that the server answers:
+
+```bash
+python3 scripts/ping_server.py "$(terraform -chdir=terraform output -raw minecraft_address | cut -d: -f1)"
 ```
 
 Add that `DNS-name:25565` address as a server in Minecraft Java Edition 26.3.
@@ -97,15 +103,16 @@ Defined in [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml). I
 1. Gitleaks scans the full Git history for secrets.
 2. `terraform fmt -check` and `terraform validate`.
 3. Checkov scans the Terraform. It **blocks the build**; accepted findings are skipped in the code with a reason (see below).
-4. Docker builds the image, and Trivy scans it. A fixable CRITICAL or HIGH vulnerability fails the build.
+4. Docker builds the image, and Trivy scans it. A fixable CRITICAL or HIGH vulnerability fails the build. Accepted findings are in [`.trivyignore`](.trivyignore), each with a reason and an expiry date.
+5. [`scripts/smoke_test.sh`](scripts/smoke_test.sh) starts the image with a read-only filesystem, waits until the server answers like it would to a player, then stops it and checks that the world was saved. It runs before Trivy.
 
 **Deploy (push to `main` only, after the checks pass):**
 
 1. GitHub Actions gets short-lived AWS credentials through OIDC.
 2. It builds the release image, scans it with Trivy, and pushes **that same image** to ECR as `sha-<commit>`.
-3. It registers a new task definition revision with the new image, updates the ECS service and waits until the deployment is stable.
+3. It registers a new task definition revision with the new image, updates the ECS service and waits until the deployment is stable. The job fails if ECS rolled back to the previous version.
 
-CI builds the image but does not start the Minecraft server. Dependabot opens weekly pull requests when an Action, the base image digest or the Terraform AWS provider has an update.
+Dependabot opens weekly pull requests when an Action, the base image digest or the Terraform AWS provider has an update.
 
 ## Security controls
 
@@ -170,6 +177,10 @@ Destroying EFS deletes the saved world.
 │   ├── outputs.tf               # server address, role ARN and IDs
 │   ├── terraform.tfvars.example
 │   └── .terraform.lock.hcl      # provider checksums
+├── scripts/
+│   ├── smoke_test.sh            # start the image and check that it works
+│   └── ping_server.py           # ask a Minecraft server for its status
+├── .trivyignore                 # accepted image findings, with expiry dates
 ├── Dockerfile                   # Paper server image
 ├── Architecture Proposal.md     # design choices
 ├── Project Lifecycle.md         # project steps

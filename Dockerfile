@@ -22,6 +22,10 @@ COPY --from=download --chmod=444 /paper.jar /opt/paper.jar
 RUN install -d -o 1000 -g 1000 /data
 WORKDIR /data
 
+# Fargate copies the owner and mode of declared volumes. Without this line the
+# empty /tmp it mounts belongs to root, and the server cannot write to it.
+VOLUME ["/tmp"]
+
 # Same non-root user that owns the world on the EFS access point.
 USER 1000:1000
 

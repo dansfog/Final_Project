@@ -42,13 +42,13 @@ variable "minecraft_cpu" {
 variable "minecraft_memory" {
   description = "Fargate task memory in MiB"
   type        = number
-  default     = 2048
+  default     = 4096
 }
 
 variable "minecraft_heap" {
   description = "Java heap size configured in the Minecraft container"
   type        = string
-  default     = "1500M"
+  default     = "3000M"
 }
 
 variable "minecraft_eula_accepted" {
