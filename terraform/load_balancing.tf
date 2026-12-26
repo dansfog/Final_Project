@@ -99,9 +99,17 @@ resource "aws_lb_target_group" "minecraft" {
   target_type = "ip"
   vpc_id      = aws_vpc.main.id
 
+  # The default is 300 seconds, and ECS waits for it before it stops the old server.
+  # Only one server may run at a time, so a long wait only makes the outage longer.
+  deregistration_delay = 10
+
+  # Send players to a new server after about 20 seconds instead of 90.
   health_check {
-    protocol = "TCP"
-    port     = "traffic-port"
+    protocol            = "TCP"
+    port                = "traffic-port"
+    interval            = 10
+    healthy_threshold   = 2
+    unhealthy_threshold = 3
   }
 
   tags = {
