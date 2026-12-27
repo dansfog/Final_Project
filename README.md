@@ -74,7 +74,7 @@ Terraform state is stored locally, so run Terraform from one machine. Infrastruc
 | `aws_region` | `eu-central-1` | Region to deploy to |
 | `project_name` | `devops-mc` | Prefix for resource names |
 | `environment` | `dev` | `Environment` tag on every resource |
-| `minecraft_cpu` / `minecraft_memory` | `1024` / `4096` | Fargate task size |
+| `minecraft_cpu` / `minecraft_memory` | `2048` / `4096` | Fargate task size |
 | `minecraft_eula_accepted` | none (required) | Must be `true` for the server to start |
 | `github_repository` | none (required) | Repository allowed to deploy |
 

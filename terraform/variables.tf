@@ -36,7 +36,7 @@ variable "minecraft_port" {
 variable "minecraft_cpu" {
   description = "Fargate task CPU units"
   type        = number
-  default     = 1024
+  default     = 2048
 }
 
 variable "minecraft_memory" {
