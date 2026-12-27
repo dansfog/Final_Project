@@ -1,0 +1,9 @@
+# Bundled inside Paper 26.3-278, the newest build. We cannot update them ourselves.
+# commons-compress 1.5: used by Paper's installer, on files from the pinned jar.
+CVE-2021-35515 exp:2027-01-31
+CVE-2021-35516 exp:2027-01-31
+CVE-2021-35517 exp:2027-01-31
+CVE-2021-36090 exp:2027-01-31
+
+# plexus-utils 3.5.1: no bundled library calls the vulnerable Expand class.
+CVE-2025-67030 exp:2027-01-31

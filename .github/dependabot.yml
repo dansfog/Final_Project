@@ -1,0 +1,18 @@
+# Keeps pinned versions current: opens a pull request when a GitHub Action,
+# the digest-pinned base image or the Terraform AWS provider has an update.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: terraform
+    directory: /terraform
+    schedule:
+      interval: weekly

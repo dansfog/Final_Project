@@ -3,7 +3,8 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
-.terraform.lock.hcl
+# Keep Terraform provider lock files (for example, terraform/.terraform.lock.hcl)
+# under version control so everyone uses the same provider checksums and versions.
 
 # OS & Editor files
 .DS_Store

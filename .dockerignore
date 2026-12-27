@@ -1,0 +1,10 @@
+.git
+.github
+terraform
+app
+*.md
+*.drawio
+*.png
+*.pem
+*.key
+.env
