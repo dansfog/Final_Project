@@ -28,12 +28,12 @@ data "aws_iam_policy_document" "minecraft_task_efs" {
   statement {
     sid       = "MountMinecraftWorldThroughAccessPoint"
     actions   = ["elasticfilesystem:ClientMount", "elasticfilesystem:ClientWrite"]
-    resources = [aws_efs_file_system.minecraft.arn]
+    resources = [local.world.file_system_arn]
 
     condition {
       test     = "StringEquals"
       variable = "elasticfilesystem:AccessPointArn"
-      values   = [aws_efs_access_point.minecraft.arn]
+      values   = [local.world.access_point_arn]
     }
   }
 }
@@ -78,12 +78,12 @@ resource "aws_ecs_task_definition" "minecraft" {
     name = "minecraft-world"
 
     efs_volume_configuration {
-      file_system_id     = aws_efs_file_system.minecraft.id
+      file_system_id     = local.world.file_system_id
       root_directory     = "/"
       transit_encryption = "ENABLED"
 
       authorization_config {
-        access_point_id = aws_efs_access_point.minecraft.id
+        access_point_id = local.world.access_point_id
         iam             = "ENABLED"
       }
     }

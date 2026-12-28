@@ -40,12 +40,14 @@ jobs:
         run: terraform fmt -check -recursive terraform
 
       - name: Initialize Terraform providers
-        working-directory: terraform
-        run: terraform init -backend=false -input=false
+        run: |
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform/world init -backend=false -input=false
 
       - name: Validate Terraform configuration
-        working-directory: terraform
-        run: terraform validate
+        run: |
+          terraform -chdir=terraform validate
+          terraform -chdir=terraform/world validate
 
       - name: Scan Terraform with Checkov
         uses: bridgecrewio/checkov-action@v12

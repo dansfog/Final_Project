@@ -3,6 +3,10 @@ resource "aws_ecr_repository" "minecraft" {
   name                 = "${var.project_name}/minecraft"
   image_tag_mutability = "IMMUTABLE"
 
+  # Lets "terraform destroy" remove the repository together with its images.
+  # The pipeline builds them again from Git.
+  force_delete = true
+
   image_scanning_configuration {
     scan_on_push = true
   }

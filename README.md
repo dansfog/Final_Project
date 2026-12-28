@@ -15,7 +15,7 @@ The editable diagram is [`aws_architecture.drawio`](aws_architecture.drawio) (op
 | Entry | Internet Gateway → Network Load Balancer | TCP 25565, NLB in the public subnets of both zones |
 | Compute | ECS Fargate, one service, one task | Private subnets, no public IP, Container Insights on |
 | Server | Paper 26.3 on Java 25 | Multi-stage [`Dockerfile`](Dockerfile): one stage downloads [Paper](https://papermc.io/) and verifies its checksum, the final image holds only Java and the server jar |
-| Storage | Amazon EFS, encrypted with a KMS key | Mount target in each zone; the world and server files live under `/data` |
+| Storage | Amazon EFS, encrypted with a KMS key | Mount target in each zone; the world and server files live under `/data`; kept in its own Terraform state, so destroying the server keeps the world |
 | Egress | NAT Gateway in public subnet A | Outbound only, for downloads and image pulls |
 | Images | Amazon ECR | Immutable tags (`sha-<commit>`), scan on push |
 | Logs | Amazon CloudWatch | Container logs, kept for 30 days |
@@ -49,7 +49,17 @@ The editable diagram is [`aws_architecture.drawio`](aws_architecture.drawio) (op
 
 1. Copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars`. It is already set for `dansfog/Final_Project`, including the repository and owner IDs used by GitHub's OIDC subject.
 2. Set `minecraft_eula_accepted = true` only if you accept the [Minecraft EULA](https://www.minecraft.net/en-us/eula).
-3. From the project root, initialise and review the plan:
+3. From the project root, create the disk for the world. It has its own state, and this is needed only once:
+
+```bash
+terraform -chdir=terraform/world init
+```
+
+```bash
+terraform -chdir=terraform/world apply
+```
+
+   Then initialise the server stack and review its plan:
 
 ```bash
 terraform -chdir=terraform init
@@ -144,13 +154,17 @@ These are skipped in the Terraform with `#checkov:skip` comments:
 
 ## Cost and cleanup
 
-The NAT gateway, NLB, Fargate task and EFS are billed while they exist, even with no players. After testing, remove everything:
+The NAT gateway, NLB and Fargate task are billed while they exist, even with no players. After testing, remove the server:
 
 ```bash
 terraform -chdir=terraform destroy
 ```
 
-Destroying EFS deletes the saved world.
+This keeps the world. The EFS disk and its KMS key are in [`terraform/world`](terraform/world), a separate Terraform state, and cost far less than the server.
+
+To bring the server back with the same world, run `terraform -chdir=terraform apply`, then start the pipeline on `main` (Actions → Minecraft CI/CD → Run workflow). The server gets a new address.
+
+To delete the world for good, remove the `prevent_destroy` lines in `terraform/world/main.tf` and run `terraform -chdir=terraform/world destroy`. This cannot be undone.
 
 ## Troubleshooting
 
@@ -170,7 +184,8 @@ Destroying EFS deletes the saved world.
 │   ├── variables.tf             # inputs
 │   ├── vpc.tf                   # VPC, subnets, IGW, NAT, route tables
 │   ├── load_balancing.tf        # security groups, NLB, target group, listener
-│   ├── storage.tf               # KMS key, EFS, access point, mount targets
+│   ├── storage.tf               # connects the server to the world disk
+│   ├── world/                   # KMS key and EFS with the world, separate state
 │   ├── compute.tf               # IAM roles, logs, ECS cluster, task definition, service
 │   ├── images.tf                # ECR repository and lifecycle policy
 │   ├── github_oidc.tf           # GitHub OIDC provider and deploy role
